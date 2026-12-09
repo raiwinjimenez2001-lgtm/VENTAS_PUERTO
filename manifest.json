@@ -1,0 +1,33 @@
+{
+  "id": "./index.html",
+  "name": "Ventas PTC - Portal de Reportes",
+  "short_name": "Ventas PTC",
+  "description": "Portal de reportes, contratos FTTH, FTTO y prospectos de fibra óptica - Puerto Cabello.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07111f",
+  "theme_color": "#ea580c",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
