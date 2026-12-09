@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ventas-ptc-v2';
+const CACHE_NAME = 'ventas-ptc-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -7,11 +7,11 @@ const ASSETS_TO_CACHE = [
   './Prospectos.html',
   './manifest.json',
   './pwa-install.js',
-  './icons/icon-192x192.png',
-  './icons/icon-512x512.png',
-  './icons/icon-maskable-512x512.png',
-  './icons/apple-touch-icon.png',
-  './icons/favicon-32x32.png'
+  './icon-192x192.png',
+  './icon-512x512.png',
+  './icon-maskable-512x512.png',
+  './apple-touch-icon.png',
+  './favicon-32x32.png'
 ];
 
 self.addEventListener('install', (event) => {

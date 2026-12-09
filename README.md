@@ -10,7 +10,7 @@ Aplicación web progresiva (PWA) lista para subir a GitHub y publicar en **GitHu
 - `manifest.json`: Configuración de la PWA (nombre, colores e íconos).
 - `sw.js`: Service Worker para instalación y soporte offline.
 - `pwa-install.js`: Script que solicita instalar la app apenas se abre en el navegador (Chrome/Edge/Android e instrucciones en iOS Safari).
-- `icons/`: Íconos generados en los tamaños requeridos (`192x192`, `512x512`, maskable y Apple Touch Icon).
+- la raíz del repositorio: Íconos generados en los tamaños requeridos (`192x192`, `512x512`, maskable y Apple Touch Icon).
 - `.nojekyll` y `.gitignore`: Archivos de configuración para Git y GitHub Pages.
 
 ## Cómo subirlo a GitHub y activar la instalación

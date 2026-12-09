@@ -177,7 +177,7 @@
     if (iosMode) {
       overlay.innerHTML = `
         <div id="pwa-install-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
-          <img src="./icons/icon-192x192.png" alt="Ventas PTC" />
+          <img src="./icon-192x192.png" alt="Ventas PTC" />
           <h3 id="pwa-modal-title">Instalar Ventas PTC</h3>
           <p>Instala esta aplicación en tu pantalla de inicio para acceder más rápido.</p>
           <div class="pwa-ios-steps">
@@ -192,7 +192,7 @@
     } else {
       overlay.innerHTML = `
         <div id="pwa-install-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
-          <img src="./icons/icon-192x192.png" alt="Ventas PTC" />
+          <img src="./icon-192x192.png" alt="Ventas PTC" />
           <h3 id="pwa-modal-title">¿Instalar Ventas PTC?</h3>
           <p>Instala la app directamente desde tu navegador para abrirla en pantalla completa como una aplicación nativa.</p>
           <div class="pwa-actions">
