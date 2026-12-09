@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrato FTTO - PUERTO CABELLO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 28%),
+                        radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.14), transparent 32%),
+                        linear-gradient(135deg, #eef2ff 0%, #dbeafe 40%, #f8fafc 100%);
+            color: #0f172a;
+        }
+
+        .form-container {
+            width: 95%;
+            max-width: 720px;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 36px;
+            margin-top: 36px;
+            border-radius: 22px;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14);
+            border-top: 4px solid #2563eb;
+            backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0f172a;
+            margin-bottom: 28px;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .input-group {
+            margin-top: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1d4ed8;
+        }
+
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+            color: #0f172a;
+            font-size: 14px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .input-group input:hover,
+        .input-group textarea:hover,
+        .input-group select:hover {
+            background: #eef2ff;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+            background: #ffffff;
+        }
+
+        select option {
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+        }
+
+        .save { background: #2563eb; }
+        .whatsapp { background: #0f766e; }
+        .clear { background: #e11d48; }
+        
+        .maps-btn {
+            background: #eff6ff;
+            color: #1d4ed8;
+            margin-bottom: 20px;
+            width: 100%;
+            border: 1px solid #bfdbfe;
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+            color: #2563eb;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .beneficiary-section {
+            padding-left: 0;
+            margin-top: 22px;
+            background: #f8fafc;
+            padding-bottom: 10px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+  <meta name="theme-color" content="#ea580c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ventas PTC" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <script src="./pwa-install.js" defer></script>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <a class="back-link" href="index.html">← Volver al inicio</a>
+        <button class="btn maps-btn" onclick="window.open('https://maps.app.goo.gl/6kcLb7MiYLBY9ne36','_blank')">🗺️
+            Abrir Google Maps Puerto Cabello</button>
+        <h2>Contrato de Servicio Puerto Cabello FTTO</h2>
+
+        <div class="input-group"><label>Coordenadas:</label><input type="text" id="coordenadas" placeholder="Ej: 10.47, -68.01"></div>
+        <div class="input-group"><label>Ubicación:</label><input type="text" id="ubicacion"></div>
+        <div class="input-group"><label>Calle:</label><input type="text" id="calle"></div>
+        <div class="input-group"><label>Direccion Fiscal:</label><input type="text" id="esquina1"></div>
+        <div class="input-group"><label>Direccion de instalacion:</label><input type="text" id="esquina2"></div>
+        <div class="input-group"><label>Punto de Referencia:</label><textarea id="direccion"></textarea></div>
+
+        <div class="input-group">
+            <label>Tipo de Redes:</label>
+            <select id="tipo_redes">
+                <option disabled selected value="">Seleccione</option>
+                <option>NUESTRAS</option>
+                <option>COMPARTIDAS</option>
+            </select>
+        </div>
+
+        <div class="input-group"><label>Nombre:</label><input type="text" id="nombre"></div>
+        <div class="input-group">
+            <label>Documento:</label>
+            <div style="display:flex;gap:8px;">
+                <select id="tipo_documento" style="width:35%;">
+                    <option disabled selected value="">Tipo</option>
+                    <option>V</option>
+                    <option>J</option>
+                    <option>G</option>
+                </select>
+                <input type="number" id="numero_documento" style="width:65%;">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Correo:</label>
+            <div style="display:flex;gap:8px;">
+                <input type="text" id="correo_usuario" style="width:60%;">
+                <select id="correo_dominio" style="width:40%;">
+                    <option>@gmail.com</option>
+                    <option>@hotmail.com</option>
+                    <option>@netuno.net</option>
+                    <option>@outlook.com</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-group"><label>Teléfono 1:</label><input type="tel" id="tel1"></div>
+        <div class="input-group"><label>Teléfono 2:</label><input type="tel" id="tel2"></div>
+
+        <div class="input-group">
+            <label>Velocidad:</label>
+            <select id="velocidad">
+                <option disabled selected value="">Seleccione</option>
+                <option>BussinesPlus400_400Mb</option>
+                <option>BussinesPlus600_600Mb</option>
+                <option>BussinesPlus1G_1G</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>ONT:</label>
+            <select id="ont">
+                <option disabled selected value="">Seleccione</option>
+                <option>SIN WIFI</option>
+                <option>CON WIFI</option>
+            </select>
+        </div>
+
+        <div class="input-group"><label>Promo:</label><input type="text" id="promo"></div>
+
+        <div class="input-group">
+            <label>Modo de Pago:</label>
+            <select id="modo_pago">
+                <option value="" selected disabled>Seleccione</option>
+                <option>Pago Movil</option>
+                <option>Punto de Ventas</option>
+                <option>Efectivo USD</option>
+                <option>Efectivo Bs</option>
+                <option>Zelle</option>
+                <option>Transferencias</option>
+            </select>
+        </div>
+
+        <div class="input-group"><label>Monto:</label><input type="number" id="monto"></div>
+        <div class="input-group"><label>Próxima Mensualidad:</label><input type="date" id="mensualidad"></div>
+
+        <div class="input-group">
+            <label>Asesor:</label>
+            <select id="asesor">
+                <option disabled selected value="">Seleccione un asesor</option>
+                <option>DANIELA DIAZ</option>
+                <option>MICHELLE PERSICHILLE</option>
+                <option>MARIA CALDERA</option>
+                <option>NAZARETH</option>
+                <option>YVIS ROBLES</option>
+                <option>SAVIEL YENDEZ</option>
+                <option>ERIKA FUENTES</option>
+                <option>YORGELIS BARROYETA</option>
+                <option>NAIRELVIS LUGO</option>
+                <option>YAVIER RIERA</option>
+                <option>WILBER GARCIA</option>
+                <option>JOSE FLORES</option>
+                <option>MARIANGELA MARTINEZ</option>
+                <option>IRIANA RIVERO</option>
+                <option>DEILIMAR BRACHO</option>
+                <option>RAIWIN JIMENEZ</option>
+                <option>FRANCEILYS GOMEZ</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Supervisor:</label>
+            <select id="supervisor">
+                <option value="" disabled selected>Seleccione un supervisor</option>
+                <option>MYLLER DIAZ</option>
+                <option>ADRIAN CORDOVA</option>
+            </select>
+        </div>
+
+        
+
+        <div class="button-group">
+            <button class="btn save" id="btnGuardar" onclick="guardarEnSheet()">💾 Guardar Hoja</button>
+            <button class="btn whatsapp" id="btnWhatsapp" onclick="enviarWhatsApp()">💬 WhatsApp</button>
+            <button class="btn clear" onclick="limpiarFormulario()">🧹 Limpiar</button>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyP4TqjNJ7XAD4djrWqV6-snMQY9DA_Pmy9vr7SxbSZjkUZNPE4_KF7uHkdsgs160Ub/exec";
+
+        function validarCampos() {
+            const obligatorios = ['coordenadas', 'ubicacion', 'calle', 'esquina1', 'esquina2', 'direccion', 'tipo_redes', 'nombre', 'tipo_documento', 'numero_documento', 'correo_usuario', 'tel1', 'velocidad', 'ont', 'modo_pago', 'monto', 'mensualidad', 'asesor', 'supervisor'];
+
+            for (const id of obligatorios) {
+                const el = document.getElementById(id);
+                if (!el) continue;
+                if (!String(el.value).trim()) {
+                    alert("Por favor, complete los campos principales, Señor.");
+                    el.focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        async function guardarEnSheet() {
+            if (!validarCampos()) return;
+            const btn = document.getElementById('btnGuardar');
+            btn.disabled = true;
+            btn.innerText = "⌛ Guardando...";
+
+            const datos = {
+                fecha: new Date().toLocaleString(),
+                nombre: document.getElementById('nombre').value,
+                documento: document.getElementById('tipo_documento').value + document.getElementById('numero_documento').value,
+                coordenadas: document.getElementById('coordenadas').value,
+                ubicacion: document.getElementById('ubicacion').value,
+                calle: document.getElementById('calle').value,
+                esquina1: document.getElementById('esquina1').value,
+                esquina2: document.getElementById('esquina2').value,
+                referencia: document.getElementById('direccion').value,
+                redes: document.getElementById('tipo_redes').value,
+                correo: document.getElementById('correo_usuario').value + document.getElementById('correo_dominio').value,
+                tel1: document.getElementById('tel1').value,
+                tel2: document.getElementById('tel2').value,
+                velocidad: document.getElementById('velocidad').value,
+                ont: document.getElementById('ont').value,
+                promo: document.getElementById('promo').value,
+                modo_pago: document.getElementById('modo_pago').value,
+                monto: document.getElementById('monto').value,
+                mensualidad: document.getElementById('mensualidad').value,
+                asesor: document.getElementById('asesor').value,
+                supervisor: document.getElementById('supervisor').value,
+            };
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(datos)
+                });
+                alert("✅ Todos los campos han sido registrados en la hoja.");
+            } catch (e) {
+                alert("❌ Error al enviar los datos.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "💾 Guardar Hoja";
+            }
+        }
+
+
+        function enviarWhatsApp() {
+            if (!validarCampos()) return;
+
+            const nombreCli = document.getElementById('nombre').value;
+            const asesorNom = document.getElementById('asesor').value;
+            const coords = document.getElementById('coordenadas').value;
+            const correoCompleto = document.getElementById('correo_usuario').value + document.getElementById('correo_dominio').value;
+
+            let mensaje = `Buen dia Sr@ ${nombreCli} 👋 Soy ${asesorNom} Asesor de Ventas de NETUNO, la presente es para hacer llegar su Contrato de Servicio.
+
+
+ ===========FTTO==========
+📄 *Contrato de Servicio*
+📍 Coordenadas: https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coords)}
+📍 Ubicación: ${document.getElementById('ubicacion').value}
+🚧 Calle: ${document.getElementById('calle').value}
+📐 Direccion Fiscal: ${document.getElementById('esquina1').value}
+📐 Direccion De Instalacion: ${document.getElementById('esquina2').value}
+🏠 Punto de Referencia: ${document.getElementById('direccion').value}
+🌐 Tipo de Redes: ${document.getElementById('tipo_redes').value}
+👤 Nombres y Apellidos: ${nombreCli}
+🪪 ${document.getElementById('tipo_documento').value}: ${document.getElementById('numero_documento').value}
+✉ Correo: ${correoCompleto}
+📱 Teléfono 1: ${document.getElementById('tel1').value}
+📞 Teléfono 2: ${document.getElementById('tel2').value}
+⚡ Velocidad: ${document.getElementById('velocidad').value}
+📶 ONT: ${document.getElementById('ont').value}
+🎁 Promo: ${document.getElementById('promo').value}
+💰 Modo de Pago: ${document.getElementById('modo_pago').value}
+💵 Monto: ${document.getElementById('monto').value}
+🗓️ Próxima Mensualidad: ${document.getElementById('mensualidad').value}
+
+
+*Estimado cliente, le recordamos que nuestra facturación se realiza el 1 de cada mes y la fecha de corte es el 17 de cada mes. Agradecemos su puntualidad en los pagos para garantizar la continuidad de nuestros servicios.*
+
+*Para consultas de saldo o reporte de fallas, puede comunicarse con nuestro asistente virtual Bruno, disponible 24/7, al número: wa.me/584241750258*
+
+🧑💼 Asesor: ${asesorNom}
+👨🔧 Supervisor: ${document.getElementById('supervisor').value}`;
+
+            const url = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        }
+
+        function limpiarFormulario() {
+            if (confirm("¿Está seguro de que desea limpiar todo el formulario?")) {
+                const inputs = document.querySelectorAll('input, select, textarea');
+                inputs.forEach(input => {
+                    if (input.tagName === "SELECT") {
+                        input.selectedIndex = 0;
+                    } else {
+                        input.value = "";
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>

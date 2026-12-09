@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrato Premium - PUERTO CABELLO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffffff, #fff7ed);
+            color: #1f2937;
+        }
+
+        .form-container {
+            width: 95%;
+            max-width: 720px;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 35px;
+            margin-top: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(249, 115, 22, 0.15);
+            border-top: 5px solid #f97316;
+            backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ea580c;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-top: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #7c2d12;
+        }
+
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #fcd34d;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.98);
+            color: #1f2937;
+            font-size: 14px;
+        }
+
+        select option {
+            background: #fff7ed;
+            color: #1f2937;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .save { background: #f97316; }
+        .whatsapp { background: #fb923c; }
+        .clear { background: #ea580c; }
+        
+        .maps-btn {
+            background: #ffedd5;
+            color: #c2410c;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+            color: #ea580c;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .beneficiary-section {
+            padding-left: 0;
+            margin-top: 20px;
+            background: transparent;
+            padding-bottom: 10px;
+            border-radius: 0;
+        }
+    </style>
+  <meta name="theme-color" content="#ea580c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ventas PTC" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <script src="./pwa-install.js" defer></script>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <a class="back-link" href="index.html">← Volver al inicio</a>
+        <button class="btn maps-btn" onclick="window.open('https://maps.app.goo.gl/6kcLb7MiYLBY9ne36','_blank')">🗺️
+            Abrir Google Maps Puerto Cabello</button>
+        <h2>Contrato de Servicio Puerto Cabello</h2>
+
+        <div class="input-group"><label>Coordenadas:</label><input type="text" id="coordenadas" placeholder="Ej: 10.47, -68.01"></div>
+        <div class="input-group"><label>Ubicación:</label><input type="text" id="ubicacion"></div>
+        <div class="input-group"><label>Calle:</label><input type="text" id="calle"></div>
+        <div class="input-group"><label>Esquina 1:</label><input type="text" id="esquina1"></div>
+        <div class="input-group"><label>Esquina 2:</label><input type="text" id="esquina2"></div>
+        <div class="input-group"><label>Punto de Referencia:</label><textarea id="direccion"></textarea></div>
+
+        <div class="input-group">
+            <label>Tipo de Redes:</label>
+            <select id="tipo_redes">
+                <option disabled selected value="">Seleccione</option>
+                <option>NUESTRAS</option>
+                <option>COMPARTIDAS</option>
+            </select>
+        </div>
+
+        <div class="input-group"><label>Nombres y Apellidos:</label><input type="text" id="nombre"></div>
+        <div class="input-group">
+            <label>Documento:</label>
+            <div style="display:flex;gap:8px;">
+                <select id="tipo_documento" style="width:35%;">
+                    <option disabled selected value="">Tipo</option>
+                    <option>CI</option>
+                    <option>V</option>
+                    <option>J</option>
+                    <option>G</option>
+                </select>
+                <input type="number" id="numero_documento" style="width:65%;">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Correo:</label>
+            <div style="display:flex;gap:8px;">
+                <input type="text" id="correo_usuario" style="width:60%;">
+                <select id="correo_dominio" style="width:40%;">
+                    <option>@gmail.com</option>
+                    <option>@hotmail.com</option>
+                    <option>@netuno.net</option>
+                    <option>@outlook.com</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-group"><label>Teléfono 1:</label><input type="tel" id="tel1"></div>
+        <div class="input-group"><label>Teléfono 2:</label><input type="tel" id="tel2"></div>
+
+        <div class="input-group">
+            <label>Velocidad:</label>
+            <select id="velocidad">
+                <option disabled selected value="">Seleccione</option>
+                <option>Fibranet200_200Mb</option>
+                <option>Fibranet400_400Mb</option>
+                <option>Fibranet500_500Mb</option>
+                <option>Fibranet600_600Mb</option>
+                <option>Fibranet800_800Mb</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>ONT:</label>
+            <select id="ont">
+                <option disabled selected value="">Seleccione</option>
+                <option>CON WIFI</option>
+                <option>SIN WIFI</option>
+            </select>
+        </div>
+
+        <div class="input-group"><label>Promo:</label><input type="text" id="promo"></div>
+
+        <div class="input-group">
+            <label>Modo de Pago:</label>
+            <select id="modo_pago">
+                <option value="" selected disabled>Seleccione</option>
+                <option>Pago Movil</option>
+                <option>Punto de Ventas</option>
+                <option>Efectivo USD</option>
+                <option>Efectivo Bs</option>
+                <option>Zelle</option>
+                <option>Transferencias</option>
+            </select>
+        </div>
+
+        <div class="input-group"><label>Monto:</label><input type="number" id="monto"></div>
+        <div class="input-group"><label>Próxima Mensualidad:</label><input type="date" id="mensualidad"></div>
+
+        <div class="input-group">
+            <label>Asesor:</label>
+            <select id="asesor">
+                <option disabled selected value="">Seleccione un asesor</option>
+                <option>DANIELA DIAZ</option>
+                <option>MICHELLE PERSICHILLE</option>
+                <option>MARIA CALDERA</option>
+                <option>NAZARETH</option>
+                <option>YVIS ROBLES</option>
+                <option>SAVIEL YENDEZ</option>
+                <option>ERIKA FUENTES</option>
+                <option>YORGELIS BARROYETA</option>
+                <option>NAIRELVIS LUGO</option>
+                <option>YAVIER RIERA</option>
+                <option>WILBER GARCIA</option>
+                <option>JOSE FLORES</option>
+                <option>MARIANGELA MARTINEZ</option>
+                <option>IRIANA RIVERO</option>
+                <option>DEILIMAR BRACHO</option>
+                <option>RAIWIN JIMENEZ</option>
+                <option>FRANCEILYS GOMEZ</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Supervisor:</label>
+            <select id="supervisor">
+                <option value="" disabled selected>Seleccione un supervisor</option>
+                <option>MYLLER DIAZ</option>
+                <option>ADRIAN CORDOVA</option>
+            </select>
+        </div>
+
+        <div class="input-group"><label>Titular de Salud:</label><input type="text" id="titular_salud"></div>
+
+        <div class="beneficiary-section">
+            <div class="input-group">
+                <label>Beneficiario 1 (Obligatorio):</label>
+                <div style="display:flex;gap:8px;"><input type="text" placeholder="Nombre"
+                        id="beneficiario1_nombre"><input type="number" placeholder="Cédula" id="beneficiario1_cedula">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Estado Civil:</label>
+                <select id="estado_civil1">
+                    <option value="" selected disabled>Seleccione</option>
+                    <option>Solter@</option>
+                    <option>Casad@</option>
+                    <option>Viud@</option>
+                    <option>Divorciad@</option>
+                </select>
+            </div>
+            <div class="input-group"><label>Fecha de Nacimiento:</label><input type="date" id="fn1"></div>
+            <div class="input-group">
+                <label>Parentesco:</label>
+                <select id="parentesco1">
+                    <option value="" selected disabled>Seleccione</option>
+                    <option>MAMÁ</option>
+                    <option>PAPÁ</option>
+                    <option>HERMAN@</option>
+                    <option>PRIM@</option>
+                    <option>TI@</option>
+                    <option>ABUEL@</option>
+                    <option>CONOCID@</option>
+                    <option>HIJ@</option>
+                    <option>PAREJA</option>
+                    <option>NIET@</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="beneficiary-section">
+            <div class="input-group">
+                <label>Beneficiario 2 (Obligatorio):</label>
+                <div style="display:flex;gap:8px;"><input type="text" placeholder="Nombre"
+                        id="beneficiario2_nombre"><input type="number" placeholder="Cédula" id="beneficiario2_cedula">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Estado Civil:</label>
+                <select id="estado_civil2">
+                    <option value="" selected disabled>Seleccione</option>
+                    <option>Solter@</option>
+                    <option>Casad@</option>
+                    <option>Viud@</option>
+                    <option>Divorciad@</option>
+                </select>
+            </div>
+            <div class="input-group"><label>Fecha de Nacimiento:</label><input type="date" id="fn2"></div>
+            <div class="input-group">
+                <label>Parentesco:</label>
+                <select id="parentesco2">
+                    <option value="" selected disabled>Seleccione</option>
+                    <option>MAMÁ</option>
+                    <option>PAPÁ</option>
+                    <option>HERMAN@</option>
+                    <option>PRIM@</option>
+                    <option>TI@</option>
+                    <option>ABUEL@</option>
+                    <option>CONOCID@</option>
+                    <option>HIJ@</option>
+                    <option>PAREJA</option>
+                    <option>NIET@</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="beneficiary-section">
+            <div class="input-group">
+                <label>Beneficiario 3:</label>
+                <div style="display:flex;gap:8px;"><input type="text" placeholder="Nombre"
+                        id="beneficiario3_nombre"><input type="number" placeholder="Cédula" id="beneficiario3_cedula">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Estado Civil:</label>
+                <select id="estado_civil3">
+                    <option value="" selected disabled>Seleccione</option>
+                    <option>Solter@</option>
+                    <option>Casad@</option>
+                    <option>Viud@</option>
+                    <option>Divorciad@</option>
+                </select>
+            </div>
+            <div class="input-group"><label>Fecha de Nacimiento:</label><input type="date" id="fn3"></div>
+            <div class="input-group">
+                <label>Parentesco:</label>
+                <select id="parentesco3">
+                    <option value="" selected disabled>Seleccione</option>
+                    <option>MAMÁ</option>
+                    <option>PAPÁ</option>
+                    <option>HERMAN@</option>
+                    <option>PRIM@</option>
+                    <option>TI@</option>
+                    <option>ABUEL@</option>
+                    <option>CONOCID@</option>
+                    <option>HIJ@</option>
+                     <option>PAREJA</option>
+                    <option>NIET@</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="beneficiary-section">
+            <div class="input-group">
+                <label>Beneficiario 4:</label>
+                <div style="display:flex;gap:8px;"><input type="text" placeholder="Nombre"
+                        id="beneficiario4_nombre"><input type="number" placeholder="Cédula" id="beneficiario4_cedula">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Estado Civil:</label>
+                <select id="estado_civil4">
+                    <option value="" selected disabled>Seleccione</option>
+                    <option>Solter@</option>
+                    <option>Casad@</option>
+                    <option>Viud@</option>
+                    <option>Divorciad@</option>
+                </select>
+            </div>
+            <div class="input-group"><label>Fecha de Nacimiento:</label><input type="date" id="fn4"></div>
+            <div class="input-group">
+                <label>Parentesco:</label>
+                <select id="parentesco4">
+                    <option value="" selected disabled>Seleccione</option>
+                    <option>MAMÁ</option>
+                    <option>PAPÁ</option>
+                    <option>HERMAN@</option>
+                    <option>PRIM@</option>
+                    <option>TI@</option>
+                    <option>ABUEL@</option>
+                    <option>CONOCID@</option>
+                    <option>HIJ@</option>
+                    <option>PAREJA</option>
+                    <option>NIET@</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn save" id="btnGuardar" onclick="guardarEnSheet()">💾 Guardar Hoja</button>
+            <button class="btn whatsapp" id="btnWhatsapp" onclick="enviarWhatsApp()">💬 WhatsApp</button>
+            <button class="btn clear" onclick="limpiarFormulario()">🧹 Limpiar</button>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaRWBnVlaWLqo23SA4lYXV8s4WHbt5NNkrLCPCXxSPurP6dgC7hjozF59oRUFXosJ1Ug/exec";
+
+        function validarCampos() {
+            const obligatorios = ['coordenadas', 'ubicacion', 'calle', 'esquina1', 'esquina2', 'direccion', 'tipo_redes', 'nombre', 'tipo_documento', 'numero_documento', 'correo_usuario', 'tel1', 'velocidad', 'ont', 'modo_pago', 'monto', 'mensualidad', 'asesor', 'supervisor', 'titular_salud'];
+
+            for (const id of obligatorios) {
+                const el = document.getElementById(id);
+                if (!el.value.trim()) {
+                    alert("Por favor, complete los campos principales, Señor.");
+                    el.focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        async function guardarEnSheet() {
+            if (!validarCampos()) return;
+            const btn = document.getElementById('btnGuardar');
+            btn.disabled = true;
+            btn.innerText = "⌛ Guardando...";
+
+            const datos = {
+                fecha: new Date().toLocaleString(),
+                nombre: document.getElementById('nombre').value,
+                documento: document.getElementById('tipo_documento').value + document.getElementById('numero_documento').value,
+                coordenadas: document.getElementById('coordenadas').value,
+                ubicacion: document.getElementById('ubicacion').value,
+                calle: document.getElementById('calle').value,
+                esquina1: document.getElementById('esquina1').value,
+                esquina2: document.getElementById('esquina2').value,
+                referencia: document.getElementById('direccion').value,
+                redes: document.getElementById('tipo_redes').value,
+                correo: document.getElementById('correo_usuario').value + document.getElementById('correo_dominio').value,
+                tel1: document.getElementById('tel1').value,
+                tel2: document.getElementById('tel2').value,
+                velocidad: document.getElementById('velocidad').value,
+                ont: document.getElementById('ont').value,
+                promo: document.getElementById('promo').value,
+                modo_pago: document.getElementById('modo_pago').value,
+                monto: document.getElementById('monto').value,
+                mensualidad: document.getElementById('mensualidad').value,
+                asesor: document.getElementById('asesor').value,
+                supervisor: document.getElementById('supervisor').value,
+                titular_salud: document.getElementById('titular_salud').value,
+                b1_nom: document.getElementById('beneficiario1_nombre').value, b1_ci: document.getElementById('beneficiario1_cedula').value, b1_ec: document.getElementById('estado_civil1').value, b1_fn: document.getElementById('fn1').value, b1_parentesco: document.getElementById('parentesco1').value,
+                b2_nom: document.getElementById('beneficiario2_nombre').value, b2_ci: document.getElementById('beneficiario2_cedula').value, b2_ec: document.getElementById('estado_civil2').value, b2_fn: document.getElementById('fn2').value, b2_parentesco: document.getElementById('parentesco2').value,
+                b3_nom: document.getElementById('beneficiario3_nombre').value, b3_ci: document.getElementById('beneficiario3_cedula').value, b3_ec: document.getElementById('estado_civil3').value, b3_fn: document.getElementById('fn3').value, b3_parentesco: document.getElementById('parentesco3').value,
+                b4_nom: document.getElementById('beneficiario4_nombre').value, b4_ci: document.getElementById('beneficiario4_cedula').value, b4_ec: document.getElementById('estado_civil4').value, b4_fn: document.getElementById('fn4').value, b4_parentesco: document.getElementById('parentesco4').value
+            };
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(datos)
+                });
+                alert("✅ Todos los campos han sido registrados en la hoja.");
+            } catch (e) {
+                alert("❌ Error al enviar los datos.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "💾 Guardar Hoja";
+            }
+        }
+
+        function obtenerDatosBeneficiario(n) {
+            const nom = document.getElementById(`beneficiario${n}_nombre`).value;
+            const ci = document.getElementById(`beneficiario${n}_cedula`).value;
+            const parentesco = document.getElementById(`parentesco${n}`).value;
+            const fn = document.getElementById(`fn${n}`).value;
+            if (!nom) return "";
+            return `\n👥 Beneficiario ${n}: ${nom} (${ci}) - ${parentesco} - ${fn}`;
+        }
+
+        function enviarWhatsApp() {
+            if (!validarCampos()) return;
+
+            const nombreCli = document.getElementById('nombre').value;
+            const asesorNom = document.getElementById('asesor').value;
+            const coords = document.getElementById('coordenadas').value;
+            const correoCompleto = document.getElementById('correo_usuario').value + document.getElementById('correo_dominio').value;
+
+            let mensaje = `Buen dia Sr@ ${nombreCli} 👋 Soy ${asesorNom} Asesor de Ventas de NETUNO, la presente es para hacer llegar su Contrato de Servicio.
+
+📄 *Contrato de Servicio*
+📍 Coordenadas: https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coords)}
+📍 Ubicación: ${document.getElementById('ubicacion').value}
+🚧 Calle: ${document.getElementById('calle').value}
+📐 Esquina 1: ${document.getElementById('esquina1').value}
+📐 Esquina 2: ${document.getElementById('esquina2').value}
+🏠 Punto de Referencia: ${document.getElementById('direccion').value}
+🌐 Tipo de Redes: ${document.getElementById('tipo_redes').value}
+👤 Nombres y Apellidos: ${nombreCli}
+🪪 ${document.getElementById('tipo_documento').value}: ${document.getElementById('numero_documento').value}
+✉ Correo: ${correoCompleto}
+📱 Teléfono 1: ${document.getElementById('tel1').value}
+📞 Teléfono 2: ${document.getElementById('tel2').value}
+⚡ Velocidad: ${document.getElementById('velocidad').value}
+📶 ONT: ${document.getElementById('ont').value}
+🎁 Promo: ${document.getElementById('promo').value}
+💰 Modo de Pago: ${document.getElementById('modo_pago').value}
+💵 Monto: ${document.getElementById('monto').value}
+🗓️ Próxima Mensualidad: ${document.getElementById('mensualidad').value}
+
+🩺💊💉 Titular de Salud: ${document.getElementById('titular_salud').value}
+${obtenerDatosBeneficiario(1)}${obtenerDatosBeneficiario(2)}${obtenerDatosBeneficiario(3)}${obtenerDatosBeneficiario(4)}
+
+
+*Estimado cliente, le recordamos que nuestra facturación se realiza el 1 de cada mes y la fecha de corte es el 17 de cada mes. Agradecemos su puntualidad en los pagos para garantizar la continuidad de nuestros servicios.*
+
+*Para consultas de saldo o reporte de fallas, puede comunicarse con nuestro asistente virtual Bruno, disponible 24/7, al número: wa.me/584241750258*
+
+🧑💼 Asesor: ${asesorNom}
+👨🔧 Supervisor: ${document.getElementById('supervisor').value}`;
+
+            const url = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        }
+
+        function limpiarFormulario() {
+            if (confirm("¿Está seguro de que desea limpiar todo el formulario?")) {
+                const inputs = document.querySelectorAll('input, select, textarea');
+                inputs.forEach(input => {
+                    if (input.tagName === "SELECT") {
+                        input.selectedIndex = 0;
+                    } else {
+                        input.value = "";
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>
